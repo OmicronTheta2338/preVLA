@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latent-anticipation"
+version = "0.1.0"
+description = "Latency-conditioned prediction of SmolVLA visual tokens"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.5,<3"]
+
+[project.optional-dependencies]
+robot = ["lerobot[smolvla]==0.4.4", "mujoco>=3.2,<4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
