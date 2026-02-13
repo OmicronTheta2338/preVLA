@@ -1,0 +1,9 @@
+history = 4
+period_ms = 50
+latencies_ms = [0, 50, 100, 200]
+hidden = 48
+batch_size = 1
+epochs = 5
+learning_rate = 0.0003
+cosine_weight = 0.1
+seed = 17
