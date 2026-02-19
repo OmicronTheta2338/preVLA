@@ -25,3 +25,12 @@ class TemporalPredictor(nn.Module):
         _, last = self.gru(sequence.transpose(1, 2).reshape(b * n, t, -1))
         velocity = self.readout(last[0]).reshape(b, n, d)
         return tokens[:, -1] + seconds[:, None, None] * velocity
+
+
+def latent_loss(prediction, target, cosine_weight=0.1):
+    if prediction.shape != target.shape or prediction.ndim != 3:
+        raise ValueError("expected matching [batch, tokens, width] tensors")
+    target = target.detach().float()
+    prediction = prediction.float()
+    return (F.mse_loss(prediction, target)
+            + cosine_weight * (1 - F.cosine_similarity(prediction, target, dim=-1)).mean())
