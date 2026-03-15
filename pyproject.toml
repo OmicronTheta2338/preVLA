@@ -12,5 +12,8 @@ dependencies = ["torch>=2.5,<3"]
 [project.optional-dependencies]
 robot = ["lerobot[smolvla]==0.4.4", "mujoco>=3.2,<4"]
 
+[project.scripts]
+train-anticipation = "latent_anticipation.train:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]

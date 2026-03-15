@@ -56,3 +56,17 @@ def train(cfg, root, output, device):
                             signature=training.signature, epoch=i+1, val_loss=score), tmp)
             tmp.replace(output)
             best = score
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path)
+    parser.add_argument("cache", type=Path)
+    parser.add_argument("checkpoint", type=Path)
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    args = parser.parse_args()
+    train(Config.load(args.config), args.cache, args.checkpoint, args.device)
+
+
+if __name__ == "__main__":
+    main()
