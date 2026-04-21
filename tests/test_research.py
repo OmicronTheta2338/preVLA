@@ -39,3 +39,19 @@ class ResearchTests(unittest.TestCase):
                 self.assertAlmostEqual(seconds.item(), .1)
             with self.assertRaises(ValueError):
                 Windows(root.glob("*.pt"), 2, [1], 49)
+
+    def test_predictor(self):
+        x = torch.randn(2, 4, 3, 8)
+        net = TemporalPredictor(8, 6, 6, 12)
+        state = torch.randn(2, 4, 6)
+        target = torch.randn_like(x[:, -1], requires_grad=True)
+        seconds = torch.tensor([0., .15])
+        out = net(x, state, state, seconds)
+        latent_loss(out, target).backward()
+        self.assertIsNone(target.grad)
+        self.assertGreater(net.readout.weight.grad.norm(), 0)
+        with torch.no_grad():
+            net.readout.bias.fill_(1.)
+        updated = net(x, state, state, seconds)
+        torch.testing.assert_close(updated[0], x[0, -1])
+        torch.testing.assert_close(updated[1], x[1, -1] + .15)
