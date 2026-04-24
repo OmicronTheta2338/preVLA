@@ -55,3 +55,15 @@ class ResearchTests(unittest.TestCase):
         updated = net(x, state, state, seconds)
         torch.testing.assert_close(updated[0], x[0, -1])
         torch.testing.assert_close(updated[1], x[1, -1] + .15)
+
+    def test_training_checkpoint(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            episode(root / "train" / "e1.pt")
+            episode(root / "val" / "e2.pt")
+            cfg = replace(Config.load(CONFIG), hidden=4, epochs=1, history=2, batch_size=3)
+            path = root / "best.pt"
+            train(cfg, root, path, "cpu")
+            saved = torch.load(path, weights_only=True)
+            self.assertTrue(torch.isfinite(torch.tensor(saved["val_loss"])))
+            TemporalPredictor(3, 1, 1, 4).load_state_dict(saved["model"])
