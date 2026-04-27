@@ -67,3 +67,11 @@ class ResearchTests(unittest.TestCase):
             saved = torch.load(path, weights_only=True)
             self.assertTrue(torch.isfinite(torch.tensor(saved["val_loss"])))
             TemporalPredictor(3, 1, 1, 4).load_state_dict(saved["model"])
+
+    def test_buffer(self):
+        buf = ActionBuffer()
+        buf.publish(0, 0, range(6), 2)
+        self.assertEqual(buf.pop(2), 2)
+        buf.publish(3, 4, [10, 11], 3)
+        buf.publish(1, 4, [99], 3)
+        self.assertEqual([buf.pop(t) for t in (3, 4, 5, 6)], [3, 10, 11, None])
