@@ -75,3 +75,25 @@ class ResearchTests(unittest.TestCase):
         buf.publish(3, 4, [10, 11], 3)
         buf.publish(1, 4, [99], 3)
         self.assertEqual([buf.pop(t) for t in (3, 4, 5, 6)], [3, 10, 11, None])
+
+    def test_schedule(self):
+        self.assertEqual(horizon(51, 50), 2)
+        for anticipate, expected in ((True, 0), (False, 2)):
+            rt = Scheduler(50, 51)
+            gate = Event()
+
+            def predict(snapshot, seconds):
+                gate.wait(1)
+                self.assertEqual(seconds, .1 if anticipate else 0.)
+                return list(range(4))
+
+            try:
+                self.assertTrue(rt.submit(5, None, predict, anticipate=anticipate))
+                self.assertFalse(rt.submit(6, None, predict, anticipate=anticipate))
+                gate.set()
+                rt.pending[-1].result(timeout=2)
+                self.assertFalse(rt.poll(6))
+                self.assertTrue(rt.poll(7))
+                self.assertEqual(rt.buffer.pop(7), expected)
+            finally:
+                rt.close()
