@@ -97,3 +97,13 @@ class ResearchTests(unittest.TestCase):
                 self.assertEqual(rt.buffer.pop(7), expected)
             finally:
                 rt.close()
+
+    def test_ik_tracking_metrics(self):
+        q = torch.zeros(3)
+        target = torch.ones(3)
+        step = ik_step(q, torch.eye(3), target, -target, target, max_step=.03)
+        torch.testing.assert_close(step, target * .03)
+        torch.testing.assert_close(extrapolate(target, q, .1, .2), 3 * target)
+        summary = summarize([Trial(True, False, 0, 0, 10), Trial(True, True, .01, 1, 5)])
+        self.assertEqual(summary["success_rate"], .5)
+        self.assertAlmostEqual(summary["underrun_fraction"], 1/15)
