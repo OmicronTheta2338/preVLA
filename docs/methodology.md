@@ -15,3 +15,12 @@ End a trial at a fixed deadline or on a predeclared terminal contact. Define an 
 3. For each endpoint and admissible integer horizon, regress its future token array using mean squared component error plus 0.1 times mean token cosine distance. The target is detached and loss accumulation uses float32. Every valid window/horizon pair appears once per epoch, so longer episodes and shorter horizons contribute more pairs. State and action preprocessing must match online inference.
 4. Select the checkpoint by aggregate validation loss. Report MSE and cosine distance separately at each horizon against persistence and last-two-frame latent extrapolation. Inspect moving-object regions separately when masks are available; a static background can dominate whole-frame error.
 5. Use the selected predictor without gradient updates during control. Only closed-loop evaluation measures whether a gain in representation accuracy improves interception.
+
+## Comparisons and timing controls
+
+| Condition | Observation and timing | Action rule |
+|---|---|---|
+| Synchronous reactive | Latest frame at request, actuator holds during inference | Start fresh chunk on return and execute a fixed prefix |
+| Asynchronous reactive | Same frozen policy and request cadence as anticipation | Continue old plan during compute, discard elapsed slots |
+| Asynchronous anticipation | Same frames, compute budget and action expiry | Place predicted chunk at its expected actuation tick |
+| Classical predictive | Instruction selects tracked color, calibrated image-to-table mapping | Extrapolate observed target motion and solve bounded IK |
