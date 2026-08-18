@@ -28,3 +28,11 @@ End a trial at a fixed deadline or on a predeclared terminal contact. Define an 
 A privileged classical controller using simulator positions is an expert ceiling and requires a separate label. Evaluate synchronous and asynchronous policies under the same total delay distribution, including predictor cost. Report realized latency percentiles alongside the configured lower bound. Replay identical delay traces and simulator seeds per condition, fix chunk length, action rate, horizon estimate, warm-up, hold behavior, camera input and prompt. Keep physics advancing during blocking inference in the synchronous condition. Include startup ticks in the primary underrun measure and report steady-state values separately.
 
 Start with 0, 50, 100 and 200 ms added/controlled delay at 20 Hz; distinguish a zero-added-delay run from instantaneous inference. Follow with held-out jitter traces and biased estimates. For variable delays, extend the scheduler to separate estimated horizon from realized release time. Stratify by object speed, target ambiguity and capture-to-contact time. Report success and distractor rates per episode, closest distance and missed ticks per total ticks. Estimate paired differences with intervals from resampling scene seeds; overlapping windows are not independent replicates. Ablate action history, proprioception and horizon conditioning while holding the training split and parameter budget fixed.
+
+## Development milestones
+
+1. **Checkpoint parity.** Pin Hub revisions, confirm connector shapes on one real observation, implement PrefixDecoder and match zero-horizon actions under fixed noise.
+2. **Scene and expert.** Validate joint conversion and timebase, inspect rolling/contact traces, record a small replayable expert corpus and measure reachable-task coverage.
+3. **Offline prediction.** Audit split isolation and cache provenance, profile memory on the RTX 5060, establish a competent frozen reactive task policy and measure horizon-wise latent error.
+4. **Closed loop.** Implement the shared trial runner and visual tracker, measure runtime overhead, then run paired delay sweeps and ablations.
+5. **Physical transfer.** Calibrate with recorded SO-101 trajectories and compare timing and action conventions before collecting bounded interception trials.
