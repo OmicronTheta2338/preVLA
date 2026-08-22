@@ -9,3 +9,22 @@ Let $Z_i$ be the spatial tokens from the frozen vision connector, $q_i$ the meas
 $$\widehat Z_{i+k}= Z_i + kp\, f_\theta\left((Z_j,q_j,a_{j-1})_{j=i-H+1}^{i},kp\right).$$
 
 Time in this equation is in seconds. Each token has a recurrent state with shared GRU weights. Pooled scene features, proprioception and previous commands provide context. The residual parameterization gives an exact identity at zero delay. Training uses frozen future connector outputs as supervision. The proposed decoder pairs predicted visual tokens with the instruction and latest available measured state, then samples a chunk with SmolVLA's flow expert.
+
+```mermaid
+flowchart LR
+    arm["SO-101 and rolling objects"] --> camera["Camera frames"]
+    camera --> encoder["Frozen vision encoder and connector"]
+    encoder --> history["Ordered visual token history"]
+    arm --> joints["Joint state and applied commands"]
+    history --> gru["Latency-conditioned GRU"]
+    joints --> gru
+    clock["Estimated exposure-to-actuation delay"] --> gru
+    gru --> prefix["SmolVLA multimodal prefix"]
+    instruction["Instruction and measured state"] --> prefix
+    prefix --> expert["Frozen action expert"]
+    expert --> buffer["Timestamped action buffer"]
+    buffer --> arm
+    encoder --> cache["Episode cache and future targets"]
+    cache --> loss["Offline latent regression"]
+    gru --> loss
+```
