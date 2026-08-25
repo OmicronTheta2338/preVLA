@@ -28,3 +28,15 @@ flowchart LR
     cache --> loss["Offline latent regression"]
     gru --> loss
 ```
+
+## Implementation status
+
+| Area | Available | Remaining integration |
+|---|---|---|
+| Representation | Source-aligned connector extraction, fixed-view cache, GRU, residual decoder, MSE and cosine loss | Checkpoint-backed extraction and prefix substitution parity |
+| Data and training | Episode validation, memory-mapped windows, train/validation loop, best weights and configuration | Record demonstrations and build split manifests |
+| Control | Single-worker scheduler, tick-addressed replacement chunks, configurable minimum delay, policy composition | Actuator conversion, measured delay estimator and hardware clock alignment |
+| Environment | MuJoCo joint/site binding, bounded damped IK, constant-velocity extrapolation | Licensed SO-101 scene, cameras, rolling/contact dynamics, expert rollout recorder |
+| Evaluation | Trial success, distractor contact, distance and buffer underrun aggregation | Paired closed-loop baseline runner and recorded trials |
+
+Only weight-independent paths have synthetic tests. The MuJoCo binding and checkpoint-backed policy have not been exercised. There are no experimental results.
