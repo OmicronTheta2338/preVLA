@@ -40,3 +40,22 @@ flowchart LR
 | Evaluation | Trial success, distractor contact, distance and buffer underrun aggregation | Paired closed-loop baseline runner and recorded trials |
 
 Only weight-independent paths have synthetic tests. The MuJoCo binding and checkpoint-backed policy have not been exercised. There are no experimental results.
+
+## Setup and use
+
+Use Python 3.11 or 3.12 and install PyTorch for the target CPU or CUDA environment. From the repository root:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+python -m unittest discover -s tests -v
+```
+
+Install the optional integration dependencies with `python -m pip install -e '.[robot]'` on the integration machine. Supply complete episode archives in `data/cache/{train,val}/<episode-id>.pt` using `save_episode`. Each episode ID belongs to one split. After collecting and caching demonstrations, run:
+
+```sh
+train-anticipation configs/workstation.toml data/cache runs/best.pt --device cuda
+```
+
+The 8 GB workstation configuration uses four history frames, a 48-unit GRU, a microbatch of one and a single-process loader. Encoding and predictor training are separate jobs. The training process maps caches from disk and loads no VLA weights. Measure peak allocated GPU memory with a representative camera layout before increasing batch size.
