@@ -59,3 +59,11 @@ train-anticipation configs/workstation.toml data/cache runs/best.pt --device cud
 ```
 
 The 8 GB workstation configuration uses four history frames, a 48-unit GRU, a microbatch of one and a single-process loader. Encoding and predictor training are separate jobs. The training process maps caches from disk and loads no VLA weights. Measure peak allocated GPU memory with a representative camera layout before increasing batch size.
+
+## Experiment and transfer plan
+
+Compare synchronous reactive SmolVLA, asynchronous reactive chunk execution, classical constant-velocity tracking with IK, and asynchronous latent anticipation across a delay sweep. Measure target-only interception, nearest approach and underruns under paired scene seeds. Verify target selection and reachability in the zero-added-delay condition first. A task-adapted reference policy may be needed if the pretrained checkpoint cannot follow interception instructions. Freeze the same reference checkpoint for every VLA comparison.
+
+For transfer, calibrate camera geometry, joint signs and units, gripper opening and command latency on the physical arm. Estimate rolling friction, actuation lag and timing jitter from held-out measurements. Randomize their simulation counterparts within measured ranges. Evaluate offline on real trajectories before low-speed physical trials with bounded workspace and a stop control.
+
+[Tensor interfaces and upstream source audit](docs/architecture.md) · [Training protocol, controls and development roadmap](docs/methodology.md)
