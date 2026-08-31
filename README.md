@@ -67,3 +67,8 @@ Compare synchronous reactive SmolVLA, asynchronous reactive chunk execution, cla
 For transfer, calibrate camera geometry, joint signs and units, gripper opening and command latency on the physical arm. Estimate rolling friction, actuation lag and timing jitter from held-out measurements. Randomize their simulation counterparts within measured ranges. Evaluate offline on real trajectories before low-speed physical trials with bounded workspace and a stop control.
 
 [Tensor interfaces and upstream source audit](docs/architecture.md) · [Training protocol, controls and development roadmap](docs/methodology.md)
+
+## References
+
+- Shukor et al. (2025). *SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics*. Introduces the reference policy and its asynchronous execution design. [Paper](https://arxiv.org/abs/2506.01844)
+- Black et al. (2025). *Real-Time Execution of Action Chunking Flow Policies*. Describes inference-time chunk continuity through inpainting, a related treatment of execution delay. [Paper](https://arxiv.org/abs/2506.07339)
