@@ -2,7 +2,7 @@
 
 A vision–language–action (VLA) policy can issue commands continuously and still act on stale visual evidence. Asynchronous action chunking lets a robot execute one sequence of commands while the policy computes the next. A ball rolling across a table, however, keeps moving between camera exposure and actuation. preVLA asks whether forecasting what the policy will see at the expected execution time improves interception beyond the benefit of asynchronous execution alone.
 
-The study uses SmolVLA, a 450M-parameter policy, and an SO-101 arm tasked with intercepting a rolling object named in a natural-language instruction such as “intercept the red ball”. A small recurrent network forecasts spatial features from SmolVLA’s vision connector. These features can condition the pretrained action expert directly, avoiding the cost of synthesising and re-encoding a future image. The predictor represents the whole scene across camera views, leaving target selection to the language-conditioned policy. Explicit tracking and extrapolation of the named object provide a classical comparison.
+This project uses SmolVLA, a 450M-parameter policy, and an SO-101 arm tasked with intercepting a rolling object named in a natural-language instruction such as “intercept the red ball”. A small recurrent network forecasts spatial features from SmolVLA’s vision connector. These features can condition the pretrained action expert directly, avoiding the cost of synthesising and re-encoding a future image. The predictor represents the whole scene across camera views, leaving target selection to the language-conditioned policy. Explicit tracking and extrapolation of the named object provide a classical comparison.
 
 ## Latency-conditioned visual prediction
 
